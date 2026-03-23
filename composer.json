@@ -1,5 +1,15 @@
 {
     "name": "segbedji/graphql-typed",
+    "description": "A Statamic addon that adds type-safe GraphQL arguments for collections, filters, and enums.",
+    "type": "statamic-addon",
+    "license": "MIT",
+    "keywords": [
+        "statamic",
+        "graphql",
+        "typed",
+        "enum",
+        "filters"
+    ],
     "authors": [
         {
             "name": "Justin Ahinon"
@@ -29,7 +39,7 @@
     "extra": {
         "statamic": {
             "name": "Graphql Typed",
-            "description": "Graphql Typed addon"
+            "description": "A Statamic addon that adds type-safe GraphQL arguments for collections, filters, and enums."
         },
         "laravel": {
             "providers": [
