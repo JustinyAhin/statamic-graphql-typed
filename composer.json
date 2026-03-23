@@ -1,0 +1,42 @@
+{
+    "name": "segbedji/graphql-typed",
+    "authors": [
+        {
+            "name": "Justin Ahinon"
+        }
+    ],
+    "autoload": {
+        "psr-4": {
+            "Segbedji\\GraphqlTyped\\": "src"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Segbedji\\GraphqlTyped\\Tests\\": "tests"
+        }
+    },
+    "require": {
+        "statamic/cms": "^6.0"
+    },
+    "require-dev": {
+        "orchestra/testbench": "^9.2 || ^10.0"
+    },
+    "config": {
+        "allow-plugins": {
+            "pixelfear/composer-dist-plugin": true
+        }
+    },
+    "extra": {
+        "statamic": {
+            "name": "Graphql Typed",
+            "description": "Graphql Typed addon"
+        },
+        "laravel": {
+            "providers": [
+                "Segbedji\\GraphqlTyped\\ServiceProvider"
+            ]
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}
