@@ -29,7 +29,7 @@ entries(collection: [CollectionName], ...): EntryInterfacePagination
 ## Features
 
 - Dynamically generates `CollectionName` enum from your Statamic collections
-- Overrides the default `entries` query to use the typed enum
+- Overrides the default `entry` and `entries` queries to use the typed enum
 - Zero configuration required - just install and regenerate your client types
 
 ## Installation
@@ -59,10 +59,10 @@ query.entries({ collection: [CollectionName.ARTICLES] }) // Type-safe enum value
 The addon registers:
 
 1. **CollectionNameEnum** - A GraphQL enum type that dynamically generates values from `Collection::all()`
-2. **TypedEntriesQuery** - Extends the default `EntriesQuery` but uses the `CollectionName` enum for the `collection` argument
+2. **TypedEntryQuery** - Extends the default `EntryQuery` but uses the `CollectionName` enum for the `collection` argument
+3. **TypedEntriesQuery** - Extends the default `EntriesQuery` but uses the `CollectionName` enum for the `collection` argument
 
 ## Future Improvements
 
 - Add typed filter inputs per collection based on blueprint fields
 - Add typed sort options based on available fields
-- Support for typed `entry` query (singular)

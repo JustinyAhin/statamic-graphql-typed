@@ -3,6 +3,7 @@
 namespace Segbedji\GraphqlTyped;
 
 use Segbedji\GraphqlTyped\Queries\TypedEntriesQuery;
+use Segbedji\GraphqlTyped\Queries\TypedEntryQuery;
 use Segbedji\GraphqlTyped\Types\CollectionNameEnum;
 use Segbedji\GraphqlTyped\Types\EntryStatusEnum;
 use Segbedji\GraphqlTyped\Types\Filters\BooleanFilterInput;
@@ -32,7 +33,8 @@ class ServiceProvider extends AddonServiceProvider
         // Register entry filter (depends on base filter types)
         GraphQL::addType(EntryFilterInput::class);
 
-        // Register typed query (overrides default entries query)
+        // Register typed queries (override default entry/entries queries)
+        GraphQL::addQuery(TypedEntryQuery::class);
         GraphQL::addQuery(TypedEntriesQuery::class);
     }
 }
