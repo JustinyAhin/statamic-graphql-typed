@@ -6,6 +6,7 @@ use Segbedji\GraphqlTyped\Queries\TypedEntriesQuery;
 use Segbedji\GraphqlTyped\Queries\TypedEntryQuery;
 use Segbedji\GraphqlTyped\Types\CollectionNameEnum;
 use Segbedji\GraphqlTyped\Types\EntryStatusEnum;
+use Segbedji\GraphqlTyped\Types\SelectFieldTypeGenerator;
 use Segbedji\GraphqlTyped\Types\Filters\BooleanFilterInput;
 use Segbedji\GraphqlTyped\Types\Filters\DateFilterInput;
 use Segbedji\GraphqlTyped\Types\Filters\EntryFilterInput;
@@ -36,5 +37,14 @@ class ServiceProvider extends AddonServiceProvider
         // Register typed queries (override default entry/entries queries)
         GraphQL::addQuery(TypedEntryQuery::class);
         GraphQL::addQuery(TypedEntriesQuery::class);
+
+        // Replace select-like fields with per-field enum types. Content may
+        // be unavailable in some CLI contexts (e.g. before an install
+        // finishes), in which case the generic types remain in place.
+        try {
+            SelectFieldTypeGenerator::register();
+        } catch (\Throwable) {
+            // Keep Statamic booting with the default schema.
+        }
     }
 }
